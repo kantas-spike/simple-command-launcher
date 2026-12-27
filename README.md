@@ -174,7 +174,10 @@ QuickPickには`label`が表示され(`value`は説明文として併記され�
 | name           | 可       | string       | `引数n`      | 引数名。省略時は、`引数n`となる。(nは引数の番号)                                                                                                                               |
 | value          | 可       | string       | `""`         | 引数の値。事前定義変数(`${workspaceFolder}`など)を含めることができる(詳細は[事前定義変数](#事前定義変数)を参照)                                                                |
 | useInput       | 可       | boolean      | false        | ユーザー入力の受付有無 。`true`の場合、ユーザー入力から引数を編集できる。その際、`value`の値が初期値として表示される。`false`の場合、`value`の値がそのまま引数として使用される |
+| valueSelection | 可       | number[]     | undefined    | `useInput`が`true`で`choices`がない場合、変数展開後の初期値の選択範囲を0始まりの`[開始位置, 終了位置]`で指定する。終了位置は含まない                                           |
 | choices        | 可       | **Choice**[] | undefined    | ユーザー入力受付時(`useInputがtrue時`)に、choicesが指定された場合、指定した選択肢を表示する                                                                                    |
+
+例えば、`"value": "report-2026.md"`に`"valueSelection": [7, 11]`を指定すると、`2026`だけが選択されます。`[7, 7]`なら`2026`の直前にカーソルが置かれます。省略すると初期値全体が選択されます。
 
 **Choice**に設定できる項目は以下になります。
 
