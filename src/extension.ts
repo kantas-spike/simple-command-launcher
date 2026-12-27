@@ -13,6 +13,7 @@ type CmdArg = {
   name?: string;
   value: string;
   useInput: boolean;
+  valueSelection?: [number, number];
   choices?: Choice[];
 };
 
@@ -287,6 +288,7 @@ async function collectArgs(
           title: `${argName}`,
           prompt: `${argName}を入力してください:`,
           value: defaultValue,
+          valueSelection: arg.valueSelection,
         });
         if (!input) {
           vscode.window.showWarningMessage(`${arg.name}を入力してください`);

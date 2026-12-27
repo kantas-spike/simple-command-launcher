@@ -99,6 +99,16 @@
                       "type": "boolean",
                       "description": "whether to use user input"
                     },
+                    "valueSelection": {
+                      "type": "array",
+                      "description": "Initial selection in the expanded input value as [start, end), using zero-based offsets. Use equal offsets to place the cursor.",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
                     "choices": {
                       "type": "array",
                       "items": {
